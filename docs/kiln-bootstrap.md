@@ -1,4 +1,4 @@
-# Unified loader: ModLoader 0.6.15 development
+# Unified loader: ModLoader 0.6.16 development
 
 ## One binary, automatic installation
 

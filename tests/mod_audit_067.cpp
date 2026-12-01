@@ -8,7 +8,8 @@ void operator delete(void* p,size_t) noexcept {free(p);}
 static unsigned char fakeWorld[0xf8]{};
 static unsigned char* __fastcall lookup(uint16_t) {return fakeWorld;}
 static bool detailsCalled=false;
-static void __fastcall details(void*,void*,void*) {detailsCalled=true;}
+static void* detailContext=nullptr;
+static void __fastcall details(void*,void*,void*,void* context) {detailsCalled=true;detailContext=context;}
 static void manifest(const std::filesystem::path& path,const std::string& extra) {
     std::ofstream(path.wstring()+L".mod",std::ios::binary)<<"ENSHROUDED_PACKAGE_V1\nkind=mod\nversion=1.0\nabi=1\n"<<extra;
 }
@@ -48,21 +49,21 @@ int main() {
     assert(sessionSettings.empty() && !GetProcAddress(residentMods[0],"EnshroudedModConfigure"));
     puts("REGRESSION FIX VERIFIED: schema added to resident mod forces restart.");
     manifest(dll,""); assert(prepareWorldMods(world,error));
-    unsigned char state[0x80]{}, menu[0x248]{};
-    putAt<uint64_t>(menu,0xa8,7); putAt<uint16_t>(state,0x41,2);
+    unsigned char state[0x2e0]{}, menu[0x260]{};
+    putAt<uint64_t>(menu,0xa8,7); putAt<uint16_t>(state,0x40,2);
     WorldPageReturn snapshot; snapshot.capture(state,menu);
-    putAt<uint64_t>(menu,0xa8,0); putAt<uint16_t>(state,0x41,1);
+    putAt<uint64_t>(menu,0xa8,0); putAt<uint16_t>(state,0x40,1);
     snapshot.apply(state,menu);
-    assert(readAt<uint64_t>(menu,0xa8)==7 && readAt<uint16_t>(state,0x41)==2);
+    assert(readAt<uint64_t>(menu,0xa8)==7 && readAt<uint16_t>(state,0x40)==2);
     fakeWorld[0xe0]=1; fakeWorld[0x14]=1;
     worldPageReturn.pending=true; worldPageReturn.slot=1; restoringWorldPage=true;
     selectedKey=worldKey(fakeWorld); originalWorldDetails=details;
-    imageBase=reinterpret_cast<uintptr_t>(&lookup)-0xd436b0;
+    imageBase=reinterpret_cast<uintptr_t>(&lookup)-0xd5bff0;
     bool escaped=false;
     failNextAllocation=true;
-    try {worldDetails(nullptr,nullptr,nullptr);} catch(const std::bad_alloc&) {escaped=true;}
+    try {worldDetails(nullptr,nullptr,nullptr,menu);} catch(const std::bad_alloc&) {escaped=true;}
     failNextAllocation=false;
-    assert(!escaped && detailsCalled && !worldPageReturn.pending);
+    assert(!escaped && detailsCalled && detailContext==menu && !worldPageReturn.pending);
     puts("REGRESSION FIX VERIFIED: allocation failure is contained; native handler runs and pending clears.");
     puts("Audit probes completed in isolated workspace fixtures. No game files changed.");
 }

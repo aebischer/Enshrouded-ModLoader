@@ -1,5 +1,9 @@
-ENSHROUDED MODLOADER 0.6.15 â€” WINDOWS X64
-Development build â€” no compiler required for the release ZIP
+ENSHROUDED MODLOADER 0.6.16 — WINDOWS X64
+
+SUPPORTED GAME: Enshrouded Windows client, Steam build 27054636.
+TESTED STARTUP: standalone ModLoader 0.6.16 (without Kiln).
+Read COMPATIBILITY.md before installing on another game build.
+Development build — no compiler required for the release ZIP
 
 1. Close Enshrouded and back up your saves.
 2. Extract the ENTIRE release ZIP into a folder. Keep Install.cmd, install.ps1
@@ -32,7 +36,7 @@ UNINSTALL: close the game and run Uninstall.cmd. Profiles, logs and mod files
 remain. Check a mod's removal requirements before loading a save without it.
 
 COMPATIBILITY: Windows x64 client, enshrouded.exe SHA-256:
-5D9EF2F140B8ED49E30DBEE655841B89D08BAEC20F799A1817E171A18A850C77
+9DC2F50DBC4E1734E75BDFC1F76CBA141E5013529FA2B6B3F1AF04398470253C
 The installer refuses other executables. Dedicated servers and multiplayer
 are not certified. Changed mods/settings may require a complete restart;
 DLLs are not hot-unloaded.
@@ -74,7 +78,7 @@ TESTED KILN SETUP
 Install Kiln first, then run this Install.cmd. Copy CarryOn/Lantern only into
 Mods/EnshroudedModLoader, never into kiln/native or kiln/chain. Enable each mod
 in Edit world -> MODS. Kiln is optional; the same downloads work standalone.
-Solo validation: Kiln 0.2.0-dev.29.19-beta.1, ModLoader 0.6.15, CarryOn
+Solo validation on the previous game build: Kiln 0.2.0-dev.29.19-beta.1, ModLoader 0.6.15, CarryOn
 0.1.52-dev, Lantern 0.1.31-dev. Lantern light and equipped restoration were
 confirmed in game. Other frameworks and multiplayer remain uncertified.
 
@@ -84,3 +88,7 @@ Run the loader Install.cmd before updating or starting the game. It migrates
 old ModLoader/worlds files to Mods/EnshroudedModLoader/worlds, with verified
 backups, conflict checks and restartable copying. Preserve the new worlds
 folder when updating mods. Use 0.6.15 or newer for this directory layout.
+
+CURRENT CLIENT: Steam build 27054636. Use standalone ModLoader for now;
+Kiln 0.2.0-dev.32.3 does not yet verify this game build. Existing profiles stay in
+Mods/EnshroudedModLoader/worlds; replacing DLLs does not reset settings.

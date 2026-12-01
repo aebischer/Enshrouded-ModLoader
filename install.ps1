@@ -1,6 +1,6 @@
 param([string]$GamePath, [switch]$Uninstall)
 $ErrorActionPreference = 'Stop'
-$expected = '5D9EF2F140B8ED49E30DBEE655841B89D08BAEC20F799A1817E171A18A850C77'
+$expected = '9DC2F50DBC4E1734E75BDFC1F76CBA141E5013529FA2B6B3F1AF04398470253C'
 if (-not $GamePath) {
     $steam = (Get-ItemProperty 'HKCU:\Software\Valve\Steam' -ErrorAction SilentlyContinue).SteamPath
     if (-not $steam) { $steam = Join-Path ${env:ProgramFiles(x86)} 'Steam' }
@@ -331,7 +331,7 @@ function Install-DualMode([bool]$kiln) {
         Assert-LoaderBinary $bytes
         Assert-LoaderBinary $bytes @('kiln_native_init')
         if($kiln) {
-            $manifest=[Text.Encoding]::UTF8.GetBytes('{"format":1,"id":"enshrouded-modloader","version":"0.6.15","name":"Enshrouded ModLoader","side":"client","dlls":["modloader.dll"],"phase":"boot","init":"kiln_native_init","enabled":true,"kiln":">=0.2.0-dev","builds":["'+$expected+'"]}')
+            $manifest=[Text.Encoding]::UTF8.GetBytes('{"format":1,"id":"enshrouded-modloader","version":"0.6.16","name":"Enshrouded ModLoader","side":"client","dlls":["modloader.dll"],"phase":"boot","init":"kiln_native_init","enabled":true,"kiln":">=0.2.0-dev","builds":["'+$expected+'"]}')
             $changes[$nativeDll]=$bytes;$changes[$nativeManifest]=$manifest
             $changes[$nativeReceipt]=[Text.Encoding]::UTF8.GetBytes((@{dll=(Managed-Hash $bytes);manifest=(Managed-Hash $manifest)} | ConvertTo-Json -Compress))
         } else {
@@ -405,7 +405,7 @@ function Install-DualMode([bool]$kiln) {
         $backup=Join-Path $data ('dual-install.backup.'+[guid]::NewGuid().ToString('N')+'.json')
         [IO.File]::Move($journal,$backup)
     } catch { $failure=$_;Restore-DualInstall;throw $failure }
-    Write-Output ('ModLoader 0.6.15 '+$(if($Uninstall){'removed'}elseif($kiln){'installed for Kiln'}else{'installed standalone'})+'. Profiles and packages preserved.')
+    Write-Output ('ModLoader 0.6.16 '+$(if($Uninstall){'removed'}elseif($kiln){'installed for Kiln'}else{'installed standalone'})+'. Profiles and packages preserved.')
 }
 
 try {
@@ -488,5 +488,5 @@ try {
     }
 }
 Complete-ProfileMigration
-Write-Host "ModLoader 0.6.15 installed and verified in $GamePath."
+Write-Host "ModLoader 0.6.16 installed and verified in $GamePath."
 } finally { $installLock.Dispose() }

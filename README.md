@@ -1,12 +1,22 @@
-# Enshrouded ModLoader 0.6.15
+# Enshrouded ModLoader 0.6.16
+
+**Current compatibility:** Enshrouded Windows client, **Steam build 27054636**,
+with standalone ModLoader 0.6.16. See [compatibility and validation](COMPATIBILITY.md).
 
 Native Windows x64 mod loader for Enshrouded, with a **MODS** page in each
 world's **Edit** menu. Enabled mods and settings are stored separately for each world.
 This independent project is not an official Keen Games SDK.
 
 For installation without compiling, download the ZIP from
-[Releases](https://github.com/aebischer/Enshrouded-ModLoader/releases/tag/v0.6.15) and follow
+[Releases](https://github.com/aebischer/Enshrouded-ModLoader/releases) and follow
 [INSTALLATION.txt](INSTALLATION.txt). The repository and downloads are public; no GitHub account is required. Mods are installed separately.
+
+## Current game build
+
+Version 0.6.16 targets Enshrouded client build **27054636**. The native UI
+bindings and installation tests have been updated for that build. Use standalone
+mode for now: Kiln 0.2.0-dev.32.3 does not yet verify this client build.
+The earlier Kiln gameplay results below apply to the previous game build.
 
 ## Automatic standalone / Kiln installation
 
@@ -42,7 +52,7 @@ automatic restart. No test mods are included in the player package.
 Supported `enshrouded.exe` SHA-256:
 
 ```text
-5D9EF2F140B8ED49E30DBEE655841B89D08BAEC20F799A1817E171A18A850C77
+9DC2F50DBC4E1734E75BDFC1F76CBA141E5013529FA2B6B3F1AF04398470253C
 ```
 
 Game updates may require a loader update. If an incompatibility warning appears,
@@ -111,8 +121,8 @@ game's permissions; this loader is not a sandbox.
 
 ## Interface languages
 
-All loader text added inside the gameâ€”navigation, states, settings, errors and
-launch refusalsâ€”covers the game's 15 interface languages: English, French,
+All loader text added inside the game—navigation, states, settings, errors and
+launch refusals—covers the game's 15 interface languages: English, French,
 German, Italian, Spanish, Russian, Polish, Japanese, Korean, Brazilian Portuguese,
 Thai, Turkish, Simplified Chinese, Traditional Chinese and Ukrainian.
 The selected game language controls the interface, including failure dialogs.

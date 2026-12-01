@@ -8,7 +8,7 @@ or server query is added. Per-world activation and settings are implemented.
 ## Reused native components
 
 RVAs apply only to the client with SHA-256
-`5D9EF2F140B8ED49E30DBEE655841B89D08BAEC20F799A1817E171A18A850C77`.
+`9DC2F50DBC4E1734E75BDFC1F76CBA141E5013529FA2B6B3F1AF04398470253C`.
 
 | Component | Native source / behavior |
 |---|---|

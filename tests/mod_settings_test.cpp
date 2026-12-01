@@ -35,14 +35,14 @@ static void verifyBackRouting() {
 }
 int wmain(int argc,wchar_t** argv) {
     verifyBackRouting();
-    unsigned char beforePage[0x220]{},afterPage[0x220]{};
-    beforePage[0x39]=1;
-    putAt<uint16_t>(beforePage,0x41,0x102);
+    unsigned char beforePage[0x2e0]{},afterPage[0x2e0]{};
+    putAt<uint32_t>(beforePage,0x2d8,1);
+    putAt<uint16_t>(beforePage,0x40,0x102);
     putAt<uint32_t>(beforePage,0x3c,2);
     WorldPageReturn returnPage; returnPage.capture(beforePage);
     memset(afterPage,0x5a,sizeof afterPage); returnPage.apply(afterPage);
-    assert(returnPage.pending && afterPage[0x39]==1 && readAt<uint16_t>(afterPage,0x41)==0x102 && readAt<uint32_t>(afterPage,0x3c)==2);
-    for(size_t i=0;i<sizeof afterPage;++i) if(i!=0x39 && !(i>=0x3c && i<0x40) && !(i>=0x41 && i<0x43)) assert(afterPage[i]==0x5a);
+    assert(returnPage.pending && readAt<uint32_t>(afterPage,0x2d8)==1 && readAt<uint16_t>(afterPage,0x40)==0x102 && readAt<uint32_t>(afterPage,0x3c)==2);
+    for(size_t i=0;i<sizeof afterPage;++i) if(!(i>=0x2d8 && i<0x2dc) && !(i>=0x3c && i<0x42)) assert(afterPage[i]==0x5a);
     BackKeyLatch backKey;
     assert(!backKey.update(true,true)); // key already held on first observation
     assert(!backKey.update(true,false));
@@ -101,8 +101,10 @@ int wmain(int argc,wchar_t** argv) {
     memset(&sg,0xa5,sizeof sg); configureNativePercent(sg.config,percent);
     for(auto b:sg.before) assert(b==0xa5);
     for(auto b:sg.after) assert(b==0xa5);
-    assert(readAt<uint64_t>(sg.config,0x90)==9 && readAt<uint32_t>(sg.config,0x4c)==6);
-    assert(readAt<float>(sg.config,0xb0+4*4)==1.0f && sg.config[0x3a]==1 && sg.config[0x39]==0);
+    assert(readAt<uint64_t>(sg.config,0x80)==9 && readAt<uint32_t>(sg.config,0x4c)==6);
+    assert(readAt<float>(sg.config,0xa0+4*4)==1.0f && sg.config[0x3a]==1 && sg.config[0x39]==0);
+    // Preserve the constructor-owned inline pointer, capacity and allocator.
+    for(size_t i=0x78;i<0xa0;++i) if(i<0x80||i>=0x88) assert(sg.config[i]==0xa5);
     // Existing settings files without the new key keep their values and gain 100%.
     std::filesystem::create_directories(settingsPath(B,pa.id).parent_path());
     std::ofstream(settingsPath(B,pa.id),std::ios::binary)<<"ENSHROUDED_SETTINGS_V1\nmode=Calme\n";
