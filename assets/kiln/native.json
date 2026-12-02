@@ -1,7 +1,7 @@
 {
   "format": 1,
   "id": "enshrouded-modloader",
-  "version": "0.6.16",
+  "version": "0.6.17",
   "name": "Enshrouded ModLoader",
   "side": "client",
   "dlls": ["modloader.dll"],
@@ -9,5 +9,5 @@
   "init": "kiln_native_init",
   "enabled": true,
   "kiln": ">=0.2.0-dev",
-  "builds": ["9DC2F50DBC4E1734E75BDFC1F76CBA141E5013529FA2B6B3F1AF04398470253C"]
+  "builds": ["20F1D447DFFBA3F027295CE8923296305B3CA7CD3DB7E582C6030B958C306E9D"]
 }
