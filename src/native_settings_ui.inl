@@ -37,8 +37,8 @@ struct NativeSettingsScroll {
     bool ready=false;
     explicit NativeSettingsScroll(void* state) {
         alignas(16) unsigned char config[0x110]{},look[0xc0]{},nav[0x58]{};
-        ui<void*(__fastcall*)(void*)>(0xa45470)(config);
-        ui<void*(__fastcall*)(void*)>(0xa444e0)(look);
+        ui<void*(__fastcall*)(void*)>(0xa459c0)(config);
+        ui<void*(__fastcall*)(void*)>(0xa44a30)(look);
         const auto bundle=uiBundle();
         memcpy(look+0x44,reinterpret_cast<const void*>(bundle+0x100ac),32);
         memcpy(look+0x24,reinterpret_cast<const void*>(bundle+0x100ec),32);
@@ -52,18 +52,18 @@ struct NativeSettingsScroll {
         putAt<uint32_t>(nav,0x24,3); putAt<uint16_t>(nav,0x28,0x101);
         putAt<uint32_t>(nav,0x30,2); putAt<uint16_t>(nav,0x34,0x1b); putAt<uint16_t>(nav,0x48,1);
         memcpy(nav+0x38,reinterpret_cast<const void*>(bundle+0x12af8),16);
-        ui<void*(__fastcall*)(void*,unsigned char,void*,uintptr_t,const void*)>(0xa445e0)(bytes,1,state,0,config);
+        ui<void*(__fastcall*)(void*,unsigned char,void*,uintptr_t,const void*)>(0xa44b30)(bytes,1,state,0,config);
         ready=true;
-        const auto focus=ui<float(__fastcall*)(void*)>(0xd67120)(bytes);
-        ui<void(__fastcall*)(void*,float)>(0xa57ed0)(bytes,focus);
+        const auto focus=ui<float(__fastcall*)(void*)>(0xd677c0)(bytes);
+        ui<void(__fastcall*)(void*,float)>(0xa58420)(bytes,focus);
         const float stretch[2]={1,1}; uint64_t packed; memcpy(&packed,stretch,8);
-        ui<void(__fastcall*)(uintptr_t,uint64_t)>(0x11fe9f0)(readAt<uintptr_t>(bytes,8),packed);
-        ui<void(__fastcall*)(void*,const void*)>(0xa4fee0)(bytes,nav);
+        ui<void(__fastcall*)(uintptr_t,uint64_t)>(0x11fdf70)(readAt<uintptr_t>(bytes,8),packed);
+        ui<void(__fastcall*)(void*,const void*)>(0xa50430)(bytes,nav);
         uint64_t input[2]{};
-        ui<void*(__fastcall*)(void*,const void*,unsigned char)>(0xd64f30)(input,nav,0);
-        ui<void(__fastcall*)(void*,const void*)>(0xa57cc0)(bytes,input);
+        ui<void*(__fastcall*)(void*,const void*,unsigned char)>(0xd655d0)(input,nav,0);
+        ui<void(__fastcall*)(void*,const void*)>(0xa58210)(bytes,input);
     }
-    ~NativeSettingsScroll() {if(ready) ui<void(__fastcall*)(void*)>(0xa46720)(bytes);}
+    ~NativeSettingsScroll() {if(ready) ui<void(__fastcall*)(void*)>(0xa46c70)(bytes);}
     NativeSettingsScroll(const NativeSettingsScroll&)=delete;
     NativeSettingsScroll& operator=(const NativeSettingsScroll&)=delete;
 };
@@ -88,10 +88,10 @@ static void renderNativeModSettings(const std::string& id) {
             if(spec.percent) {
                 alignas(16) unsigned char slider[NativeSliderBytes]{};
                 const auto label=text(translatedLabel.c_str());
-                ui<void*(__fastcall*)(void*,const Text*)>(0xb2a250)(slider,&label);
+                ui<void*(__fastcall*)(void*,const Text*)>(0xb2a7a0)(slider,&label);
                 configureNativePercent(slider,spec);
                 float value=std::stoi(view.values.at(spec.key))/100.0f;
-                if(ui<unsigned char(__fastcall*)(void*,float*,int*)>(0xcb6830)(slider,&value,nullptr)) {
+                if(ui<unsigned char(__fastcall*)(void*,float*,int*)>(0xcb6e60)(slider,&value,nullptr)) {
                     // Snap native float roundoff back to the manifest's integer grid.
                     if(value>=spec.minimum/100.0f && value<=spec.maximum/100.0f) {
                         int index=static_cast<int>((value*100.0f-spec.minimum)/spec.step+0.5f);
@@ -110,7 +110,7 @@ static void renderNativeModSettings(const std::string& id) {
                 static_cast<unsigned char>(std::find(spec.choices.begin(),spec.choices.end(),current)-spec.choices.begin());
             alignas(16) unsigned char config[NativeOptionBytes]{};
             if(selected>=labels.size() || !buildNativeOption(config,text(translatedLabel.c_str()),labels,true)) continue;
-            if(ui<unsigned char(__fastcall*)(void*,unsigned char*)>(0xae49a0)(config,&selected) && selected<labels.size()) {
+            if(ui<unsigned char(__fastcall*)(void*,unsigned char*)>(0xae4ef0)(config,&selected) && selected<labels.size()) {
                 changeSetting(id,spec.key,spec.boolean?(selected?"true":"false"):spec.choices[selected]);
             }
             if(!view.error.empty()) break;

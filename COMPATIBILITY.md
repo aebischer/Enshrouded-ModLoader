@@ -1,14 +1,14 @@
-# Compatibility — 2 December 2026
+# Compatibility — 4 December 2026
 
 | Component | Version |
 | --- | --- |
-| Enshrouded Windows x64 client | Steam build **27063612** |
-| Enshrouded ModLoader | **0.6.17** |
-| CarryOn | **0.1.59-dev** |
-| Belt Lantern | **0.1.34-dev** |
+| Enshrouded Windows x64 client | Steam build **27093864** |
+| Enshrouded ModLoader | **0.6.18** |
+| CarryOn | **0.1.60-dev** |
+| Belt Lantern | **0.1.35-dev** |
 
 Supported `enshrouded.exe` SHA-256:
-`20F1D447DFFBA3F027295CE8923296305B3CA7CD3DB7E582C6030B958C306E9D`.
+`12360F808CD3116E4169269E7F8FFD012CDB37ED38956C8DBFEBF3BC0BB4BC33`.
 Every runtime adapter rejects other executables before installing native hooks.
 
 ## Installation
@@ -20,15 +20,15 @@ directory. Keep `.dll.mod` files beside their DLLs. Preserve
 No inventory, character save or world-profile migration is introduced.
 
 The same loader DLL retains automatic Kiln/standalone startup and installer
-detection. This update does not certify Kiln on build 27063612; previous Kiln
+detection. This update does not certify Kiln on build 27093864; previous Kiln
 gameplay results apply to earlier builds. Do not overwrite Kiln's proxy manually.
 
 ## Native compatibility review
 
-- Compared the executable against build 27054636, including complete functions,
+- Compared the executable against build 27063612, including complete functions,
   caller relationships, internal return sites and the global UI context.
-- All 11,259 existing reflected layouts are unchanged; four PS5 settings types
-  were added. Field offsets used by equipment, transport and light remain intact.
+- All 11,263 reflected layouts are unchanged. Field offsets used by equipment,
+  transport and light remain intact. All 100 resource fixtures are unchanged.
 - Reviewed relocated switch tables and native UI-state identifiers separately
   from field displacements; no speculative offset adjustments.
 - Re-extracted 100 resource fixtures and 5,935 decor fixtures from the new build.
@@ -53,9 +53,9 @@ Completed before local installation:
 - Installed-file hashes match compiled outputs; existing package data/settings
   were checked byte-for-byte and left unchanged. Previous DLLs were backed up.
 
-The tester confirmed the mods work on build 27063612 in standalone solo play,
-including the corrected transport commands. This is not an exhaustive in-game
-certification of every object or interruption scenario.
+Gameplay validation on build 27093864 is pending. The tester previously
+confirmed the mods and corrected transport commands on build 27063612.
+Offline tests do not certify every in-game object or interruption scenario.
 Dedicated servers, multiplayer and unrelated frameworks are not certified.
 
 ## Transport HUD correction — 0.1.59-dev

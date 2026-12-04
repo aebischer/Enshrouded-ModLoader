@@ -18,9 +18,9 @@
 #include "loader_bootstrap.h"
 
 // Prototype for exactly the examined client. Never apply offsets to other builds.
-constexpr char ExpectedHash[] = "20F1D447DFFBA3F027295CE8923296305B3CA7CD3DB7E582C6030B958C306E9D";
-// Native bindings for Steam client build 27063612, guarded by ExpectedHash.
-constexpr uintptr_t ButtonRva = 0xb753c0;
+constexpr char ExpectedHash[] = "12360F808CD3116E4169269E7F8FFD012CDB37ED38956C8DBFEBF3BC0BB4BC33";
+// Native bindings for Steam client build 27093864, guarded by ExpectedHash.
+constexpr uintptr_t ButtonRva = 0xb75910;
 struct Text { const char* bytes; uint64_t length; uint64_t hash; };
 using Button = unsigned char(__fastcall*)(void*, const Text*);
 static Button originalButton;
@@ -82,7 +82,7 @@ template<class T> static void putAt(void* p,size_t offset,T value) {
 }
 static uint32_t gameLanguage() {
     if(!imageBase) return 1;
-    const auto context=readAt<uintptr_t>(reinterpret_cast<void*>(imageBase),0x287c4c8);
+    const auto context=readAt<uintptr_t>(reinterpret_cast<void*>(imageBase),0x287b4c8);
     if(!context) return 1;
     const auto services=readAt<uintptr_t>(reinterpret_cast<void*>(context),0xd0);
     if(!services) return 1;
@@ -193,9 +193,9 @@ static void pageLabel(const char* caption,bool heading=false) {
     // b1da10 writes through +0x143 on this exact client (not a simple Text).
     alignas(16) unsigned char label[0x150]{};
     const auto value=text(caption);
-    const auto context=*reinterpret_cast<uintptr_t*>(imageBase+0x287c4c8);
+    const auto context=*reinterpret_cast<uintptr_t*>(imageBase+0x287b4c8);
     const auto bundle=readAt<uintptr_t>(reinterpret_cast<void*>(context),0xc8);
-    ui<void*(__fastcall*)(void*,const Text*,uintptr_t,unsigned char)>(0xb23c60)(label,&value,bundle+(heading?0x1236c:0x11294),1);
+    ui<void*(__fastcall*)(void*,const Text*,uintptr_t,unsigned char)>(0xb241b0)(label,&value,bundle+(heading?0x1236c:0x11294),1);
     label[0x3d]=1;
     if(heading) {
         putAt<float>(label,0x7c,readAt<float>(reinterpret_cast<void*>(bundle),0x111e0));
@@ -203,8 +203,8 @@ static void pageLabel(const char* caption,bool heading=false) {
     }
     putAt<uint16_t>(label,0x38,0x201);
     const uint16_t alignment=0x201;
-    ui<void(__fastcall*)(uintptr_t,const uint16_t*)>(0x11fe400)(readAt<uintptr_t>(label,8),&alignment);
-    ui<void(__fastcall*)(void*)>(0xb2b6f0)(label);
+    ui<void(__fastcall*)(uintptr_t,const uint16_t*)>(0x11fd980)(readAt<uintptr_t>(label,8),&alignment);
+    ui<void(__fastcall*)(void*)>(0xb2bc40)(label);
 }
 
 static std::string worldKey(const unsigned char* world) {
@@ -289,7 +289,7 @@ static void __fastcall worldDetails(void* menu,void* state,void* result,void* co
     try {
     if(restoringWorldPage && worldPageReturn.pending) {
         worldPageReturn.pending=false;
-        const auto world=reinterpret_cast<WorldLookup>(imageBase+0xd5bea0)(worldPageReturn.slot);
+        const auto world=reinterpret_cast<WorldLookup>(imageBase+0xd5c540)(worldPageReturn.slot);
         if(worldKey(world)==selectedKey) {
             worldPageReturn.apply(state,menu);
             log("Mods Back: restored selected world's edit page");
@@ -303,7 +303,7 @@ static void __fastcall worldDetails(void* menu,void* state,void* result,void* co
     try {
         lastNativeReturn.pending=false;
         if(!state || !menu) throw std::runtime_error("Missing native page");
-        lastNativeWorld=worldKey(reinterpret_cast<WorldLookup>(imageBase+0xd5bea0)(readAt<uint16_t>(state,0x40)));
+        lastNativeWorld=worldKey(reinterpret_cast<WorldLookup>(imageBase+0xd5c540)(readAt<uint16_t>(state,0x40)));
         if(!lastNativeWorld.empty()) lastNativeReturn.capture(state,menu);
     } catch(...) {lastNativeReturn.pending=false;}
     originalWorldDetails(menu,state,result,context);
@@ -313,7 +313,7 @@ __declspec(noinline) static unsigned char __fastcall drawButton(void* config,con
     const auto caller=reinterpret_cast<uintptr_t>(_ReturnAddress())-imageBase;
     const auto pressed=originalButton(config,label);
     // Same native column and insertion point as the previous Seed button.
-    if(activeWorld && caller==0xc9efda) {
+    if(activeWorld && caller==0xc9f5fa) {
         if(pressed) modsOpen=false;
         if(ownButton(loaderText("ui.title"),!selectedKey.empty()) && !pressed) {
             try {openProfile(selectedKey); launchError.clear(); refreshMods();
@@ -329,7 +329,7 @@ static uintptr_t __fastcall editFrame(void* menu,void* state) {
     auto previous=activeWorld;
     auto previousMenu=activeEditMenu; activeEditMenu=menu;
     auto previousEdit=activeEditState; activeEditState=state;
-    activeWorld=reinterpret_cast<WorldLookup>(imageBase+0xd5bea0)(readAt<uint16_t>(state,0x40));
+    activeWorld=reinterpret_cast<WorldLookup>(imageBase+0xd5c540)(readAt<uint16_t>(state,0x40));
     try {
         const auto key=worldKey(activeWorld);
         if(key!=selectedKey) { selectedKey=key; modsOpen=false; }
@@ -401,7 +401,7 @@ static bool unchangedHookTargets(const wchar_t* exe) {
     auto view=static_cast<const unsigned char*>(MapViewOfFile(mapping.value,FILE_MAP_READ,0,0,0));
     if(!view) return false;
     bool ok=true;
-    for(const auto rva:{ButtonRva,uintptr_t(0xc9e0c0),uintptr_t(0xc6e4b0),uintptr_t(0xda8320),uintptr_t(0xda8550),uintptr_t(0xa4d7e0),uintptr_t(0xdbfe40),uintptr_t(0xc9a710)})
+    for(const auto rva:{ButtonRva,uintptr_t(0xc9e6e0),uintptr_t(0xc6eab0),uintptr_t(0xda89b0),uintptr_t(0xda8be0),uintptr_t(0xa4dd30),uintptr_t(0xdc04d0),uintptr_t(0xc9ad20)})
         if(memcmp(view+rva,reinterpret_cast<void*>(imageBase+rva),32)!=0) ok=false;
     UnmapViewOfFile(view); return ok;
 }
@@ -416,7 +416,7 @@ static DWORD initializeImpl() {
     folder=exe; folder.resize(folder.find_last_of(L"\\/"));
     folder+=L"\\ModLoader"; CreateDirectoryW(folder.c_str(),nullptr);
     requireProfileMigrationComplete();
-    log("ModLoader 0.6.17: automatic standalone / Kiln bootstrap");
+    log("ModLoader 0.6.18: automatic standalone / Kiln bootstrap");
     if(!matchingExe(exe)) throw std::runtime_error("Unsupported executable");
     imageBase=reinterpret_cast<uintptr_t>(GetModuleHandleW(nullptr));
     if(!unchangedHookTargets(exe)) throw std::runtime_error("Hook target modified in memory");
@@ -425,13 +425,13 @@ static DWORD initializeImpl() {
     if(memcmp(target,prologue,sizeof prologue)!=0) throw std::runtime_error("Button signature mismatch");
     if(MH_Initialize()!=MH_OK) throw std::runtime_error("Hook initialization failed");
     if(MH_CreateHook(target,reinterpret_cast<void*>(&drawButton),reinterpret_cast<void**>(&originalButton))!=MH_OK ||
-       MH_CreateHook(reinterpret_cast<void*>(imageBase+0xc9e0c0),reinterpret_cast<void*>(&editFrame),reinterpret_cast<void**>(&originalEdit))!=MH_OK ||
-       MH_CreateHook(reinterpret_cast<void*>(imageBase+0xc6e4b0),reinterpret_cast<void*>(&browserScreen),reinterpret_cast<void**>(&originalBrowser))!=MH_OK ||
-       MH_CreateHook(reinterpret_cast<void*>(imageBase+0xda8320),reinterpret_cast<void*>(&startLocal),reinterpret_cast<void**>(&originalStartLocal))!=MH_OK ||
-       MH_CreateHook(reinterpret_cast<void*>(imageBase+0xda8550),reinterpret_cast<void*>(&startSession),reinterpret_cast<void**>(&originalStartSession))!=MH_OK ||
-       MH_CreateHook(reinterpret_cast<void*>(imageBase+0xa4d7e0),reinterpret_cast<void*>(&pointerEvent),reinterpret_cast<void**>(&originalPointerEvent))!=MH_OK ||
-       MH_CreateHook(reinterpret_cast<void*>(imageBase+0xdbfe40),reinterpret_cast<void*>(&menuAction),reinterpret_cast<void**>(&originalMenuAction))!=MH_OK ||
-       MH_CreateHook(reinterpret_cast<void*>(imageBase+0xc9a710),reinterpret_cast<void*>(&worldDetails),reinterpret_cast<void**>(&originalWorldDetails))!=MH_OK ||
+       MH_CreateHook(reinterpret_cast<void*>(imageBase+0xc9e6e0),reinterpret_cast<void*>(&editFrame),reinterpret_cast<void**>(&originalEdit))!=MH_OK ||
+       MH_CreateHook(reinterpret_cast<void*>(imageBase+0xc6eab0),reinterpret_cast<void*>(&browserScreen),reinterpret_cast<void**>(&originalBrowser))!=MH_OK ||
+       MH_CreateHook(reinterpret_cast<void*>(imageBase+0xda89b0),reinterpret_cast<void*>(&startLocal),reinterpret_cast<void**>(&originalStartLocal))!=MH_OK ||
+       MH_CreateHook(reinterpret_cast<void*>(imageBase+0xda8be0),reinterpret_cast<void*>(&startSession),reinterpret_cast<void**>(&originalStartSession))!=MH_OK ||
+       MH_CreateHook(reinterpret_cast<void*>(imageBase+0xa4dd30),reinterpret_cast<void*>(&pointerEvent),reinterpret_cast<void**>(&originalPointerEvent))!=MH_OK ||
+       MH_CreateHook(reinterpret_cast<void*>(imageBase+0xdc04d0),reinterpret_cast<void*>(&menuAction),reinterpret_cast<void**>(&originalMenuAction))!=MH_OK ||
+       MH_CreateHook(reinterpret_cast<void*>(imageBase+0xc9ad20),reinterpret_cast<void*>(&worldDetails),reinterpret_cast<void**>(&originalWorldDetails))!=MH_OK ||
        MH_EnableHook(MH_ALL_HOOKS)!=MH_OK) {
         MH_DisableHook(MH_ALL_HOOKS); MH_Uninitialize();
         throw std::runtime_error("Hook installation failed; hooks removed");

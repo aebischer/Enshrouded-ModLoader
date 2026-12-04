@@ -1,7 +1,7 @@
-ENSHROUDED MODLOADER 0.6.17 — WINDOWS X64
+ENSHROUDED MODLOADER 0.6.18 — WINDOWS X64
 
-SUPPORTED GAME: Enshrouded Windows client, Steam build 27063612.
-STARTUP MODE: standalone ModLoader 0.6.17 (without Kiln).
+SUPPORTED GAME: Enshrouded Windows client, Steam build 27093864.
+STARTUP MODE: standalone ModLoader 0.6.18 (without Kiln).
 Read COMPATIBILITY.md before installing on another game build.
 Development build — no compiler required for the release ZIP
 
@@ -36,7 +36,7 @@ UNINSTALL: close the game and run Uninstall.cmd. Profiles, logs and mod files
 remain. Check a mod's removal requirements before loading a save without it.
 
 COMPATIBILITY: Windows x64 client, enshrouded.exe SHA-256:
-20F1D447DFFBA3F027295CE8923296305B3CA7CD3DB7E582C6030B958C306E9D
+12360F808CD3116E4169269E7F8FFD012CDB37ED38956C8DBFEBF3BC0BB4BC33
 The installer refuses other executables. Dedicated servers and multiplayer
 are not certified. Changed mods/settings may require a complete restart;
 DLLs are not hot-unloaded.
@@ -89,6 +89,6 @@ old ModLoader/worlds files to Mods/EnshroudedModLoader/worlds, with verified
 backups, conflict checks and restartable copying. Preserve the new worlds
 folder when updating mods. Use 0.6.15 or newer for this directory layout.
 
-CURRENT CLIENT: Steam build 27063612. Use standalone ModLoader for now;
+CURRENT CLIENT: Steam build 27093864. Use standalone ModLoader for now;
 Kiln has not been validated on this game build. Existing profiles stay in
 Mods/EnshroudedModLoader/worlds; replacing DLLs does not reset settings.

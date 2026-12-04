@@ -1,12 +1,12 @@
-# Enshrouded ModLoader 0.6.17
+# Enshrouded ModLoader 0.6.18
 
-**Current compatibility:** Enshrouded Windows client, **Steam build 27063612**,
-with standalone ModLoader 0.6.17. See [compatibility and validation](COMPATIBILITY.md).
+**Current compatibility:** Enshrouded Windows client, **Steam build 27093864**,
+with standalone ModLoader 0.6.18. See [compatibility and validation](COMPATIBILITY.md).
 
-Version 0.6.17 adapts the native bindings and executable guard to build **27063612**.
-Offline validation and the tester's standalone gameplay confirmation are recorded
+Version 0.6.18 adapts the native bindings and executable guard to build **27093864**.
+Offline validation is recorded; gameplay validation on this new build is pending
 in [COMPATIBILITY.md](COMPATIBILITY.md). Existing profiles, inventories and mod settings
-keep their current format. Use standalone ModLoader 0.6.17 for this build.
+keep their current format. Use standalone ModLoader 0.6.18 for this build.
 
 Native Windows x64 mod loader for Enshrouded, with a **MODS** page in each
 world's **Edit** menu. Enabled mods and settings are stored separately for each world.
@@ -18,7 +18,7 @@ For installation without compiling, download the ZIP from
 
 ## Current game build
 
-Version 0.6.17 targets Enshrouded client build **27063612**. Native bindings
+Version 0.6.18 targets Enshrouded client build **27093864**. Native bindings
 were checked against the previous build; offline regression tests precede installation.
 Kiln compatibility on this game build has not been validated. Earlier in-game
 results below apply to previous builds.
@@ -57,7 +57,7 @@ automatic restart. No test mods are included in the player package.
 Supported `enshrouded.exe` SHA-256:
 
 ```text
-20F1D447DFFBA3F027295CE8923296305B3CA7CD3DB7E582C6030B958C306E9D
+12360F808CD3116E4169269E7F8FFD012CDB37ED38956C8DBFEBF3BC0BB4BC33
 ```
 
 Game updates may require a loader update. If an incompatibility warning appears,
